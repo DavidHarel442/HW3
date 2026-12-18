@@ -13,7 +13,7 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		System.out.println(new B(b, "hey"));
+		new B(b, "hey");
 	}
 
 	public void printA2() {
