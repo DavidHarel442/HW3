@@ -20,7 +20,7 @@ public class Polynomial {
 	/*
 	 * Creates a new polynomial with the given coefficients:
 	 * coefficients[i] is the coefficient of x^i.
-	 *
+	 * 
 	 * @pre: coefficients != null && coefficients.length >= 1
 	 * 
 	 * @post: later changes to the given array do not change this polynomial
