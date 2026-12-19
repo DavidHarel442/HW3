@@ -31,8 +31,10 @@ class RiddlesTest {
      * Runs the main method of the given class with the given arguments,
      * and returns the lines that it printed.
      *
-     * The class is looked up by its name while the test runs (instead of simply writing
-     * B.main(...)), so that this file compiles also when a riddle does not compile yet.
+     * The class is looked up by its name while the test runs (instead of simply
+     * writing
+     * B.main(...)), so that this file compiles also when a riddle does not compile
+     * yet.
      */
     private static List<String> linesPrintedBy(String className, String... args) throws Throwable {
         Class<?> program;
@@ -83,6 +85,51 @@ class RiddlesTest {
     @Test
     @Order(10)
     void q10_riddleD() throws Throwable {
+        assertEquals(List.of("210"), linesPrintedBy("d.A"));
+    }
+
+    @Test
+    @Order(7)
+    void q7_riddleA_edgeCases() throws Throwable {
+        assertEquals(List.of("B", "A1", "0", "A2"), linesPrintedBy("a.B", "0"));
+        assertEquals(List.of("B", "A1", "-42", "A2"), linesPrintedBy("a.B", "-42"));
+        assertEquals(List.of("B", "A1", "999999", "A2"), linesPrintedBy("a.B", "999999"));
+    }
+
+    @Test
+    @Order(8)
+    void q8_riddleB_edgeCases() throws Throwable {
+        // Duplicate strings
+        assertEquals(List.of("same", "***", "same", "***", "same"),
+                linesPrintedBy("b.C", "same", "same", "same"));
+
+        // Special characters and spaces
+        assertEquals(List.of("first line", "***", "***", "***", "123!@#"),
+                linesPrintedBy("b.C", "first line", "***", "123!@#"));
+
+        // Empty strings
+        assertEquals(List.of("", "***", "mid", "***", ""),
+                linesPrintedBy("b.C", "", "mid", ""));
+    }
+
+    @Test
+    @Order(9)
+    void q9_riddleC_noEmptyLinesAndConsistent() throws Throwable {
+        List<String> firstRun = linesPrintedBy("c.B");
+        assertFalse(firstRun.isEmpty(), "nothing was printed");
+        assertEquals("success!", firstRun.get(firstRun.size() - 1));
+        assertFalse(firstRun.contains(""), "output should not contain empty lines");
+
+        // Running a second time ensures static fields don't break repeat executions
+        List<String> secondRun = linesPrintedBy("c.B");
+        assertFalse(secondRun.isEmpty(), "nothing was printed on second run");
+        assertEquals("success!", secondRun.get(secondRun.size() - 1));
+    }
+
+    @Test
+    @Order(10)
+    void q10_riddleD_consistentAcrossRuns() throws Throwable {
+        assertEquals(List.of("210"), linesPrintedBy("d.A"));
         assertEquals(List.of("210"), linesPrintedBy("d.A"));
     }
 }

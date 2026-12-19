@@ -43,7 +43,8 @@ class CollectionsExerciseTest {
                 Map.of('x', Set.of("a"), 'y', Set.of("q")),
                 Map.of('x', Set.of("c", "a"), 'y', Set.of("r")));
 
-        // 'x' is mapped to "a" in all three dictionaries, and 'y' to three different strings
+        // 'x' is mapped to "a" in all three dictionaries, and 'y' to three different
+        // strings
         assertEquals(Map.of('x', 3, 'y', 1), CollectionsExercise.processDicts(mapsList));
     }
 
@@ -51,10 +52,11 @@ class CollectionsExerciseTest {
 
     @Test
     void q15_weirdSort() {
-        // The remainders modulo 7 are:     1, 2, 3, 3,  0
+        // The remainders modulo 7 are: 1, 2, 3, 3, 0
         List<Integer> numbers = List.of(1, 2, 3, 10, 14);
 
-        // cos(3) < cos(2) < cos(1) < cos(0), and 3 stays before 10, as in the given list
+        // cos(3) < cos(2) < cos(1) < cos(0), and 3 stays before 10, as in the given
+        // list
         assertEquals(List.of(3, 10, 2, 1, 14), CollectionsExercise.weirdSort(numbers, 7));
     }
 
@@ -68,4 +70,27 @@ class CollectionsExerciseTest {
         assertEquals(List.of(5, 4, 3, 2, 1), numbers);
         assertNotSame(numbers, sorted);
     }
+    // ----------------------------------------------------------- Extra Tests
+
+    @Test
+    void q15_weirdSortEmptyAndSingleElement() {
+        assertEquals(List.of(), CollectionsExercise.weirdSort(List.of(), 7));
+        assertEquals(List.of(42), CollectionsExercise.weirdSort(List.of(42), 7));
+    }
+
+    @Test
+    void q15_weirdSortStabilityAndDuplicates() {
+        assertEquals(List.of(12, 2, 27, 7),
+                CollectionsExercise.weirdSort(List.of(12, 2, 27, 7), 5));
+
+        assertEquals(List.of(3, 8, 3, 4, 9, 0, 5),
+                CollectionsExercise.weirdSort(List.of(0, 5, 3, 8, 3, 4, 9), 5));
+    }
+
+    @Test
+    void q15_weirdSortSmallestPrime() {
+        assertEquals(List.of(3, 1, 5, 4, 0, 2),
+                CollectionsExercise.weirdSort(List.of(4, 3, 0, 1, 2, 5), 2));
+    }
+
 }
